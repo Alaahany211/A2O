@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- fav icon -->
+  <link rel="icon" type="image/png" href="images/logo.png" sizes="96x96" />
+  <title>A2O</title>
+  <!-- Render All Elements Normally -->
+  <link rel="stylesheet" href="css/normalize.css" />
+  <!-- Font Awesome Library -->
+  <!-- <link rel="stylesheet" href="css/all.min.css" /> -->
+  <!-- Main Template CSS File -->
+  <link rel="stylesheet" href="css/main.css?v=2.4" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <!-- Start Header -->
+  <div class="alt-header">
+    <div class="container">
+      <ul class="main-ul">
+        <li class="list1">عطور مميزة و روائح قوية</li>
+        <li class="list2">ثبات 100%. توصيل سريع. دقه عالية</li>
+        <li class="bottons">
+          <ul>
+            <li><a href="#">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a></li>
+            <li><a href="#">
+              <img src="images/twitter.png" alt="">
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-snapchat"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-tiktok"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-instagram"></i>
+            </a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <header>
+    <div class="container">
+      <nav>
+        <i class="fas fa-bars toggle-menu"></i>
+        <ul class="nav-links">
+          <li><a class="active" onclick="reloadPage()" href="#">الرئيسية</a></li>
+          <li><a href="#">للرجال</a></li>
+          <li><a href="#">للسيدات</a></li>
+          <li><a href="#">للأجناس الاخري</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <img class="logo" src="images/logo.png" alt="">
+    </div>
+  </header>
+  <!-- End Header -->
+  <!-- Start Landing -->
+  <div class="landing">
+    <div class="overlay"></div>
+    <div class="text">
+      <div class="content">
+          <h2>
+            A2O
+          </h2>
+          <p>
+            العطور هي حضورك و شخصيتك التي تقدمها للعالم بدون بدون حتي ان تتكلم
+            <br>
+            اجعل عطرك هو اظهار قوتك للعالم
+          </p>
+        </div>
+    </div>
+  </div>
+  <!-- End Landing -->
+  <!-- Start Alerts -->
+  <div class="alerts">
+    <div id="modal-overlay" class="modal-overlay">
+      <div id="confirm-modal" class="custom-modal">
+          <p>هل أنت متأكد من رغبتك في إفراغ سلة المشتريات بالكامل؟</p>
+          <div class="modal-buttons">
+              <button class="confirm-button" id="confirm-yes">نعم، أفــرغ السلـة</button>
+              <button class="cancel-button" id="confirm-no">إلـغاء</button>
+          </div>
+      </div>
+    </div>
+    <div id="custom-alert" class="custom-alert">
+        <p id="alert-message"></p>
+    </div>
+    <div id="cart-float-button" class="cart-float-button">🛒 <span>0</span></div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h3>سلة المشتريات</h3>
+        <div id="cart-items">
+            <p style="text-align: center; color: #999;">السلة فارغة حالياً.</p>
+        </div>
+        <div class="cart-summary">
+            <p>الإجمالي: <span id="cart-total">0 جنيه</span></p>
+        </div>
+        <button class="checkout-button" style="margin-bottom: 10px; background-color: #ffc107; color: #333;" onclick="clearCart()">🗑️ إفراغ السلة</button>
+        <button class="checkout-button" onclick="checkout()">إتمام الشراء (واتساب)</button>
+    </div>
+  </div>
+  <!-- End Alerts -->
+  <!-- Start Products -->
+  <div class="products">
+    <div class="container">
+      <div class="partition">
+        <div class="main-title">
+        للرجال
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/2.jpg" alt="سماعات رأس لاسلكية" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">سماعات رأس لاسلكية (Pro)</h2>
+                  <p class="product-description">صوت نقي بتقنية إلغاء الضوضاء، وسائد أذن مريحة للاستخدام الطويل، وبطارية تدوم 30 ساعة.</p>
+                  <p class="price-tag">80 جنيه <s >100 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-1">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(1, -1)">-</button>
+                          <input type="number" id="quantity-1" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(1, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-1" onclick="addToCart(1, 'سماعات رأس لاسلكية (Pro)', 80)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="partition">
+        <div class="main-title">
+        للسيدات
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/2.jpg" alt="سماعات رأس لاسلكية" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">سماعات رأس لاسلكية (Pro)</h2>
+                  <p class="product-description">صوت نقي بتقنية إلغاء الضوضاء، وسائد أذن مريحة للاستخدام الطويل، وبطارية تدوم 30 ساعة.</p>
+                  <p class="price-tag">80 جنيه <s >100 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-1">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(1, -1)">-</button>
+                          <input type="number" id="quantity-1" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(1, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-1" onclick="addToCart(1, 'سماعات رأس لاسلكية (Pro)', 80)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="partition">
+        <div class="main-title">
+        للجميع
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/2.jpg" alt="سماعات رأس لاسلكية" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">سماعات رأس لاسلكية (Pro)</h2>
+                  <p class="product-description">صوت نقي بتقنية إلغاء الضوضاء، وسائد أذن مريحة للاستخدام الطويل، وبطارية تدوم 30 ساعة.</p>
+                  <p class="price-tag">80 جنيه <s >100 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-1">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(1, -1)">-</button>
+                          <input type="number" id="quantity-1" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(1, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-1" onclick="addToCart(1, 'سماعات رأس لاسلكية (Pro)', 80)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="partition pundel">
+        <div class="backimg"></div>
+        <div class="overlay"></div>
+<button type="button" class="btn">
+  <strong>باندل</strong>
+  <div id="container-stars">
+    <div id="stars"></div>
+  </div>
+
+  <div id="glow">
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+</button>
+        <div class="product-grid">
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/2.jpg" alt="سماعات رأس لاسلكية" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">سماعات رأس لاسلكية (Pro)</h2>
+                  <p class="product-description">صوت نقي بتقنية إلغاء الضوضاء، وسائد أذن مريحة للاستخدام الطويل، وبطارية تدوم 30 ساعة.</p>
+                  <p class="price-tag">80 جنيه <s >100 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-1">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(1, -1)">-</button>
+                          <input type="number" id="quantity-1" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(1, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-1" onclick="addToCart(1, 'سماعات رأس لاسلكية (Pro)', 80)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+          <div class="product-card">
+              <div class="product-image-container">
+                  <img src="images/1.jpg" alt="عطر الورد الشرقي" class="product-image">
+                  <div class="discount-circle">خصم 20%</div>
+              </div>
+              <div class="product-details">
+                  <h2 class="product-name">عطر الورد الشرقي (50 مل)</h2>
+                  <p class="product-description">تركيبة فاخرة من الورد والعنبر والعود، تدوم طويلاً وتترك أثراً جذاباً. مثالي للمناسبات الخاصة والاستخدام الليلي.</p>
+                  <p class="price-tag">240 جنيه <s >300 ج.م</s></p>
+                  <div class="quantity-controls">
+                      <label for="quantity-2">العدد:</label>
+                      <div class="quantity-input-group">
+                          <button class="quantity-button" onclick="changeProductQuantity(2, -1)">-</button>
+                          <input type="number" id="quantity-2" value="1" min="1" oninput="validateQuantity(this)"> 
+                          <button class="quantity-button" onclick="changeProductQuantity(2, 1)">+</button>
+                      </div>
+                  </div>
+                  <button class="add-to-cart-button" id="btn-2" onclick="addToCart(2, 'عطر الورد الشرقي (50 مل)', 240)">أضف إلى السلة</button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Products -->
+  <!-- Start spicial -->
+  <div class="spicial-order">
+    <div class="main-title">طلب خاص</div>
+    <div id="error-popup">يرجى ملء جميع البيانات المطلوبة!</div>
+    <div class="special">
+        <h2>طلب عطر جديد 🧴</h2>
+
+        <div class="input-group">
+            <label for="name">الاسم</label>
+            <input type="text" id="name" placeholder="ادخل اسمك هنا">
+        </div>
+
+        <div class="input-group">
+            <label for="phone">رقم التواصل</label>
+            <input type="tel" id="phone" placeholder="أدخل رقم الهاتف" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <div class="input-group">
+            <label for="type">نوع البرفان</label>
+            <select id="type">
+                <option value="رجالي">رجالي</option>
+                <option value="حريمي">حريمي</option>
+                <option value="يونيسكس">يونيسكس</option>
+                <option value="عود/شرقي">عود / شرقي</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="perfumeName">اسم البرفان</label>
+            <input type="text" id="perfumeName" placeholder="مثال: سوفاج...">
+        </div>
+
+        <button class="btn-whatsapp" onclick="sendToWhatsapp()">
+            <span>📱</span> إرسال عبر واتس أب
+        </button>
+    </div>
+  </div>
+  <!-- End spicial -->
+  <!-- Start Footer -->
+  <div class="footer" id="Contact">
+    <div class="container">
+      <div class="box info-box" >
+        <img src="images/logo.png">
+          <ul class="social">
+            <li><a href="#">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-snapchat"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-tiktok"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a></li>
+            <li><a href="#">
+              <i class="fa-brands fa-instagram"></i>
+            </a></li>
+          </ul>
+        <p class="text">
+          يعكس العطر الشخصية فأجعل عطرك يعكس شخصيك الجذابة
+        </p>
+      </div>
+      <div class="box adrees">
+        <div class="line">
+          <i class="fas fa-map-marker-alt fa-fw"></i>
+          <a class=" info " target="_blank" href="#">القاهره - كايرو فيستفال - قسم الماكولات - امام الكولا ماشين</a>
+        </div>
+        <div class="line">
+          <i class="far fa-clock fa-fw"></i>
+          <a class="info">مواعيد العمل من 10 صباحا حتي 10 مساءا</a>
+        </div>
+        <div class="line">
+          <i class="fas fa-phone-volume fa-fw"></i>
+          <div class="info info-tel">
+            <a href="tel:+201098626918">01098626918</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Footer -->
+  <!-- start bottons whats -->
+  <div class="fixedButton">
+    <div class="roundedFixedBtn">
+      <a target="_blank" title="Contact Us On WhatsApp"
+        href="https://wa.me/+201098626918?text=مرحباً، أريد الاستفسار عن..." target="_blank"
+        class="whatsapplink hidemobile">
+        <img alt="" src="images/whatsapp.png" width="50" height="50">
+      </a>
+    </div>
+  </div>
+  <!-- end bottons -->
+</body>
+<script src="js/js.js"></script>
+</html>
