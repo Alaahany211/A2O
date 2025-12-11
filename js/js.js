@@ -24,15 +24,16 @@ document.addEventListener('DOMContentLoaded', function () {
         if (navLinks.classList.contains('open') && window.innerWidth <= mobileBreakpoint) {
             // إغلاق القائمة بإزالة الفئة 'open'
             navLinks.classList.remove('open');
+            body.classList.remove("no-scroll")
         }
     }
-
     // تبديل القائمة عند النقر على الأيقونة
     menuIcon.addEventListener('click', function (e) {
         // منع انتشار حدث النقر للأعلى 
         e.stopPropagation();
         // تبديل فئة 'open' لفتحها أو إغلاقها عبر CSS
         navLinks.classList.toggle('open');
+        body.classList.toggle("no-scroll")
     });
 
     // إغلاق القائمة عند النقر خارجها
@@ -41,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (navLinks.classList.contains('open')) {
             // إغلاق القائمة بإزالة الفئة 'open'
             navLinks.classList.remove('open');
+            body.classList.remove("no-scroll")
         }
     });
 
@@ -51,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (navLinks.classList.contains('open')) {
                 // إغلاق القائمة بعد النقر على الرابط
                 navLinks.classList.remove('open');
+                body.classList.remove("no-scroll")
             }
         });
     });
@@ -78,6 +81,7 @@ function hideCart() {
     cartSidebar.classList.remove('open');
     // إخفاء التغطية الخلفية
     cartOverlay.classList.remove('visible');
+    body.classList.remove("no-scroll")
     // إظهار الزر العائم مرة أخرى
     cartFloatButton.style.display = 'flex'; 
 }
@@ -86,7 +90,6 @@ function hideCart() {
 function toggleCart() {
     // التحقق من حالة السلة الحالية
     const isCartOpen = cartSidebar.classList.contains('open');
-
     if (isCartOpen) {
         // إذا كانت مفتوحة، قم بإخفائها
         hideCart();
@@ -94,11 +97,11 @@ function toggleCart() {
         // إذا كانت مغلقة، قم بفتحها
         cartSidebar.classList.add('open');
         cartOverlay.classList.add('visible');
+        body.classList.add("no-scroll")
         // إخفاء الزر العائم عند فتح السلة
         cartFloatButton.style.display = 'none'; 
     }
 }
-
 // ربط النقر على الزر العائم بدالة التبديل
 cartFloatButton.addEventListener('click', toggleCart);
 // ربط النقر على التغطية الخلفية بدالة الإخفاء
@@ -117,7 +120,7 @@ function showAlert(message) {
     // إخفاء التنبيه بعد 3 ثوانٍ
     setTimeout(() => {
         alertElement.classList.remove('show');
-    }, 3000);
+    }, 2000);
 }
 
 // دالة لعرض نافذة التأكيد (لتأكيد إفراغ السلة)
@@ -129,7 +132,7 @@ function showConfirmModal() {
     document.getElementById('confirm-yes').onclick = () => {
         modalOverlay.classList.remove('active'); // إخفاء النافذة
         performClearCart(); // تنفيذ دالة إفراغ السلة
-        showAlert('🗑️ تم إفراغ سلة المشتريات بالكامل.'); // إظهار تنبيه النجاح
+        showAlert('تم إفراغ سلة المشتريات بالكامل.'); // إظهار تنبيه النجاح
     };
 
     // تعريف الإجراء عند النقر على زر "لا" للإلغاء
@@ -215,16 +218,16 @@ function addToCart(id, name, price) {
     if (existingItemIndex > -1) {
         // إذا كان المنتج موجوداً: زيادة الكمية الحالية
         cart[existingItemIndex].quantity += quantity;
-        showAlert(`✅ تم زيادة ${name} إلى ${cart[existingItemIndex].quantity} في السلة.`);
+        showAlert(` تم زيادة ${name} إلى ${cart[existingItemIndex].quantity} في السلة.`);
     } else {
         // إذا كان المنتج جديداً: إضافته إلى مصفوفة السلة
         cart.push({ id, name, price, quantity });
-        showAlert(`✅ تم إضافة ${name} إلى السلة.`);
+        showAlert(` تم إضافة ${name} إلى السلة.`);
     }
 
     // تغيير شكل زر الإضافة مؤقتاً بعد الإضافة
     button.classList.add('added');
-    button.textContent = '✅ تمت الإضافة';
+    button.textContent = ' تمت الإضافة';
     // إعادة الزر إلى حالته الأصلية بعد ثانيتين
     setTimeout(() => {
         button.classList.remove('added');
@@ -267,7 +270,7 @@ function removeFromCart(id) {
 function clearCart() {
     if (cart.length === 0) {
         // عرض تنبيه إذا كانت السلة فارغة بالفعل
-        showAlert('🚫 السلة فارغة بالفعل.');
+        showAlert(' السلة فارغة بالفعل.');
         return;
     }
     // عرض نافذة التأكيد قبل الإفراغ
@@ -301,7 +304,7 @@ function changeProductQuantity(id, change) {
 // دالة لإتمام عملية الشراء (إنشاء رابط واتساب للطلب)
 function checkout() {
     if (cart.length === 0) {
-        showAlert('🚫 السلة فارغة! لا يمكن إتمام الشراء.');
+        showAlert(' السلة فارغة! لا يمكن إتمام الشراء.');
         return;
     }
 
@@ -323,8 +326,6 @@ function checkout() {
     // فتح الرابط في نافذة جديدة
     window.open(whatsappLink, '_blank');
 }
-
-
 // استدعاء الدالة لتحديث عرض السلة عند تحميل الصفحة
 updateCartDisplay();
     
@@ -374,7 +375,7 @@ function showError() {
     // إخفاء رسالة الخطأ بعد 3 ثوانٍ
     setTimeout(function() {
         popup.style.display = "none";
-    }, 3000);
+    }, 2000);
 }
 // --- Start Scroll Animation Logic ---
 document.addEventListener('DOMContentLoaded', function() {

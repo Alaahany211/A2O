@@ -1,8 +1,8 @@
-  /* Start Variables */
+        /* Start Variables */
 :root {
-  --main-color: #D5B895;
-  --secondary-color:#C19770;
-  --discount-color: #dc3545;
+  --main-color: #fbb91e;
+  --secondary-color:#74512d;
+  --discount-color:  var(--main-color);
   --background-color: #bebebe;
   --section-padding: 100px;
   --main-transition: .3s;
@@ -178,7 +178,9 @@ ul {
   background-color: transparent;
   outline: none;
 }
-
+.no-scroll{
+  overflow: hidden;
+}
 /* end Whattapp */
 
 /* Start To Top */
@@ -324,7 +326,10 @@ header nav ul {
   header nav .toggle-menu+ul.open {
     right: 0;
   }
-
+  header nav ul li:not(:last-child){
+    border-bottom: .5px solid #777;
+  }
+  
   header nav ul li a {
     padding: 15px !important;
   }
@@ -704,6 +709,7 @@ input[type="number"] {
   flex-grow: 1;
   overflow-y: auto;
   padding: 10px 0;
+  
 }
 
 .cart-item {
@@ -768,7 +774,7 @@ input[type="number"] {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
-  background-color: #dc3545;
+  background-color:  var(--main-color);
   color: white;
   padding: 12px 20px;
   border-radius: var(--border-radius);
@@ -884,7 +890,7 @@ input[type="number"] {
 .no-results-modal-content p {
   margin: 0;
   font-size: 16px;
-  color: #dc3545;
+  color:  var(--main-color);
 }
 
 .close-modal {
@@ -997,7 +1003,7 @@ input[type="number"] {
   overflow: hidden;
   height: 3rem;
   background-size: 300% 300%;
-  cursor: pointer;
+  cursor: auto;
   backdrop-filter: blur(1rem);
   border-radius: 5rem;
   transition: 0.5s;

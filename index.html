@@ -10,9 +10,9 @@
   <!-- Render All Elements Normally -->
   <link rel="stylesheet" href="css/normalize.css" />
   <!-- Font Awesome Library -->
-  <!-- <link rel="stylesheet" href="css/all.min.css" /> -->
+  <link rel="stylesheet" href="css/all.min.css" />
   <!-- Main Template CSS File -->
-  <link rel="stylesheet" href="css/main.css?v=2.4" />
+  <link rel="stylesheet" href="css/main.css?v=1.1" />
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
@@ -58,10 +58,12 @@
         <i class="fas fa-bars toggle-menu"></i>
         <ul class="nav-links">
           <li><a class="active" onclick="reloadPage()" href="#">الرئيسية</a></li>
-          <li><a href="#">للرجال</a></li>
-          <li><a href="#">للسيدات</a></li>
-          <li><a href="#">للأجناس الاخري</a></li>
-          <li><a href="#">تواصل معنا</a></li>
+          <li><a href="#men">للرجال</a></li>
+          <li><a href="#woman">للسيدات</a></li>
+          <li><a href="#both">للجميع</a></li>
+          <li><a href="#pundel">باندل</a></li>
+          <li><a href="#spicial-order">طلبات خاصه</a></li>
+          <li><a href="#Contact">تواصل معنا</a></li>
         </ul>
       </nav>
       <img class="logo" src="images/logo.png" alt="">
@@ -77,7 +79,7 @@
             A2O
           </h2>
           <p>
-            العطور هي حضورك و شخصيتك التي تقدمها للعالم بدون بدون حتي ان تتكلم
+            العطور هي حضورك و شخصيتك التي تقدمها للعالم بدون حتي ان تتكلم
             <br>
             اجعل عطرك هو اظهار قوتك للعالم
           </p>
@@ -109,15 +111,15 @@
         <div class="cart-summary">
             <p>الإجمالي: <span id="cart-total">0 جنيه</span></p>
         </div>
-        <button class="checkout-button" style="margin-bottom: 10px; background-color: #ffc107; color: #333;" onclick="clearCart()">🗑️ إفراغ السلة</button>
-        <button class="checkout-button" onclick="checkout()">إتمام الشراء (واتساب)</button>
+        <button class="checkout-button" style="margin-bottom: 10px; background-color: #ffc107; color: white;" onclick="clearCart()"> إفراغ السلة</button>
+        <button class="checkout-button" onclick="checkout()">إتمام الشراء </button>
     </div>
   </div>
   <!-- End Alerts -->
   <!-- Start Products -->
   <div class="products">
     <div class="container">
-      <div class="partition">
+      <div id="men" class="partition">
         <div class="main-title">
         للرجال
         </div>
@@ -204,7 +206,7 @@
           </div>
         </div>
       </div>
-      <div class="partition">
+      <div id="woman" class="partition ">
         <div class="main-title">
         للسيدات
         </div>
@@ -291,7 +293,7 @@
           </div>
         </div>
       </div>
-      <div class="partition">
+      <div id="both" class="partition">
         <div class="main-title">
         للجميع
         </div>
@@ -378,20 +380,20 @@
           </div>
         </div>
       </div>
-      <div class="partition pundel">
+      <div id="pundel" class="partition pundel">
         <div class="backimg"></div>
         <div class="overlay"></div>
-<button type="button" class="btn">
-  <strong>باندل</strong>
-  <div id="container-stars">
-    <div id="stars"></div>
-  </div>
+          <button type="button" class="btn">
+            <strong>باندل</strong>
+            <div id="container-stars">
+              <div id="stars"></div>
+            </div>
 
-  <div id="glow">
-    <div class="circle"></div>
-    <div class="circle"></div>
-  </div>
-</button>
+            <div id="glow">
+              <div class="circle"></div>
+              <div class="circle"></div>
+            </div>
+          </button>
         <div class="product-grid">
           <div class="product-card">
               <div class="product-image-container">
@@ -479,11 +481,11 @@
   </div>
   <!-- End Products -->
   <!-- Start spicial -->
-  <div class="spicial-order">
+  <div id="spicial-order" class="spicial-order">
     <div class="main-title">طلب خاص</div>
     <div id="error-popup">يرجى ملء جميع البيانات المطلوبة!</div>
     <div class="special">
-        <h2>طلب عطر جديد 🧴</h2>
+        <h2>طلب عطر جديد</h2>
 
         <div class="input-group">
             <label for="name">الاسم</label>
@@ -511,7 +513,7 @@
         </div>
 
         <button class="btn-whatsapp" onclick="sendToWhatsapp()">
-            <span>📱</span> إرسال عبر واتس أب
+        إرسال عبر واتس أب
         </button>
     </div>
   </div>
@@ -573,5 +575,5 @@
   </div>
   <!-- end bottons -->
 </body>
-<script src="js/js.js"></script>
+<script src="js/js.js?v=1.1"></script>
 </html>
